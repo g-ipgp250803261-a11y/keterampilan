@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halangan Komunikasi dalam Keterampilan Bahasa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0d9488;
+    --teal-light: #14b8a6;
+    --amber: #f59e0b;
+    --amber-light: #fcd34d;
+    --coral: #f43f5e;
+    --purple: #8b5cf6;
+    --dark: #0f172a;
+    --dark2: #1e293b;
+    --mid: #334155;
+    --light: #f1f5f9;
+    --white: #ffffff;
+    --text: #e2e8f0;
+    --subtext: #94a3b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    backdrop-filter: blur(16px);
+    background: rgba(15,23,42,0.85);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--teal-light), var(--amber));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: var(--subtext); text-decoration: none; font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--teal-light); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(13,148,136,0.22) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(245,158,11,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 50% at 10% 60%, rgba(139,92,246,0.12) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; max-width: 860px; }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(13,148,136,0.5);
+    background: rgba(13,148,136,0.1);
+    color: var(--teal-light);
+    padding: 6px 18px; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 28px;
+    animation: fadeDown 0.8s ease forwards;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 24px;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--teal-light) 0%, var(--amber) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--subtext); line-height: 1.7;
+    max-width: 600px; margin: 0 auto 40px;
+    animation: fadeUp 0.9s 0.4s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.9s 0.6s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: white; padding: 14px 32px; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(13,148,136,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(13,148,136,0.5); }
+  .btn-secondary {
+    border: 1px solid rgba(255,255,255,0.2); color: var(--text);
+    padding: 14px 32px; border-radius: 8px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal-light); background: rgba(13,148,136,0.08); }
+
+  /* ---- OVERVIEW CARDS ---- */
+  .overview {
+    padding: 80px 40px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--teal-light); font-weight: 600; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700;
+    margin-bottom: 40px; line-height: 1.2;
+  }
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .overview-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 32px 28px;
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .overview-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .overview-card.c1::before { background: linear-gradient(90deg, var(--teal), var(--teal-light)); }
+  .overview-card.c2::before { background: linear-gradient(90deg, var(--amber), var(--amber-light)); }
+  .overview-card.c3::before { background: linear-gradient(90deg, var(--purple), #a78bfa); }
+  .overview-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.12); }
+  .overview-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 18px;
+  }
+  .c1 .overview-icon { background: rgba(13,148,136,0.15); }
+  .c2 .overview-icon { background: rgba(245,158,11,0.15); }
+  .c3 .overview-icon { background: rgba(139,92,246,0.15); }
+  .overview-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
+  .overview-card p { font-size: 0.88rem; color: var(--subtext); line-height: 1.6; }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 40px 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ---- TOPIC SECTION ---- */
+  .topic-section {
+    padding: 80px 40px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .topic-header {
+    display: flex; align-items: flex-start; gap: 20px;
+    margin-bottom: 50px;
+  }
+  .topic-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900; line-height: 1;
+    opacity: 0.12; user-select: none;
+  }
+  .topic-header-text { flex: 1; }
+  .topic-tag {
+    display: inline-block;
+    padding: 4px 14px; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .tag-teal { background: rgba(13,148,136,0.15); color: var(--teal-light); border: 1px solid rgba(13,148,136,0.3); }
+  .tag-amber { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+  .topic-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 700;
+  }
+  .topic-intro {
+    font-size: 0.95rem; color: var(--subtext); line-height: 1.7;
+    max-width: 680px; margin-top: 10px;
+  }
+
+  /* ---- SUB CARDS ---- */
+  .sub-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px; margin-bottom: 40px;
+  }
+  .sub-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .sub-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .sub-card-header {
+    padding: 24px 28px 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .sub-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .icon-teal { background: linear-gradient(135deg, rgba(13,148,136,0.3), rgba(20,184,166,0.2)); }
+  .icon-amber { background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(252,211,77,0.2)); }
+  .icon-coral { background: linear-gradient(135deg, rgba(244,63,94,0.3), rgba(251,113,133,0.2)); }
+  .icon-purple { background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(167,139,250,0.2)); }
+  .icon-blue { background: linear-gradient(135deg, rgba(59,130,246,0.3), rgba(96,165,250,0.2)); }
+  .icon-green { background: linear-gradient(135deg, rgba(34,197,94,0.3), rgba(74,222,128,0.2)); }
+  .sub-card-title { font-size: 1rem; font-weight: 600; }
+  .sub-card-body { padding: 0 28px 28px; }
+  .sub-card-body p { font-size: 0.88rem; color: var(--subtext); line-height: 1.7; }
+  .sub-card-body ul {
+    list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .sub-card-body ul li {
+    font-size: 0.85rem; color: var(--subtext);
+    display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+  }
+  .sub-card-body ul li::before {
+    content: '→'; flex-shrink: 0;
+  }
+  .teal-accent li::before { color: var(--teal-light); }
+  .amber-accent li::before { color: var(--amber); }
+  .coral-accent li::before { color: var(--coral); }
+  .purple-accent li::before { color: var(--purple); }
+  .blue-accent li::before { color: #60a5fa; }
+  .green-accent li::before { color: #4ade80; }
+
+  /* ---- HIGHLIGHT BOX ---- */
+  .highlight-box {
+    border-radius: 16px; padding: 28px 32px;
+    margin-top: 16px;
+    border: 1px solid;
+  }
+  .highlight-teal {
+    background: rgba(13,148,136,0.06);
+    border-color: rgba(13,148,136,0.2);
+  }
+  .highlight-amber {
+    background: rgba(245,158,11,0.06);
+    border-color: rgba(245,158,11,0.2);
+  }
+  .highlight-box h4 {
+    font-size: 0.85rem; font-weight: 600; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .highlight-teal h4 { color: var(--teal-light); }
+  .highlight-amber h4 { color: var(--amber); }
+  .highlight-box p { font-size: 0.85rem; color: var(--subtext); line-height: 1.65; }
+
+  /* ---- FULL SECTION BG ---- */
+  .section-bg {
+    background: var(--dark2);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* ---- COMPARISON TABLE ---- */
+  .table-wrap { overflow-x: auto; margin-top: 30px; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  thead tr { background: rgba(13,148,136,0.1); }
+  th {
+    padding: 14px 20px; text-align: left;
+    font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--teal-light); border-bottom: 1px solid rgba(13,148,136,0.3);
+  }
+  td {
+    padding: 14px 20px; color: var(--subtext);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    line-height: 1.5;
+  }
+  tbody tr:hover { background: rgba(255,255,255,0.02); }
+  td:first-child { color: var(--text); font-weight: 500; }
+
+  /* ---- RUMUSAN ---- */
+  .rumusan {
+    padding: 80px 40px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .rumusan-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px;
+  }
+  .rumusan-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px; padding: 32px;
+  }
+  .rumusan-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; margin-bottom: 16px;
+  }
+  .rumusan-card p { font-size: 0.88rem; color: var(--subtext); line-height: 1.7; }
+  .rumusan-card ul { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .rumusan-card ul li { font-size: 0.88rem; color: var(--subtext); display: flex; gap: 10px; }
+  .rumusan-card ul li span.dot {
+    width: 6px; height: 6px; border-radius: 50%; margin-top: 7px; flex-shrink: 0;
+  }
+  .dot-teal { background: var(--teal-light); }
+  .dot-amber { background: var(--amber); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 40px;
+    text-align: center;
+  }
+  .footer-title {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem;
+    background: linear-gradient(135deg, var(--teal-light), var(--amber));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  footer p { font-size: 0.8rem; color: var(--subtext); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- SCROLL REVEAL ---- */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero, .overview, .topic-section, .rumusan { padding-left: 20px; padding-right: 20px; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .rumusan-grid { grid-template-columns: 1fr; }
+    .topic-number { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Keterampilan Bahasa</div>
+  <div class="nav-links">
+    <a href="#topik7a">Topik 7A</a>
+    <a href="#topik7b">Topik 7B</a>
+    <a href="#perbandingan">Perbandingan</a>
+    <a href="#rumusan">Rumusan</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Topik 7 · Keterampilan Berbahasa</div>
+    <h1>Halangan Komunikasi dalam <span>Keterampilan Bahasa</span></h1>
+    <p class="hero-sub">Pernahkah kita rasa dah cakap jelas, tapi orang lain masih tak faham? Itulah tanda halangan komunikasi sedang berlaku. Jom kita faham kenapa ini terjadi dan macam mana nak selesaikannya.</p>
+    <div class="hero-cta">
+      <a href="#topik7a" class="btn-primary">Jelajahi Topik →</a>
+      <a href="#rumusan" class="btn-secondary">Lihat Rumusan</a>
+    </div>
+    <div style="margin-top:36px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.08);">
+      <p style="font-size:0.78rem; color:var(--subtext); letter-spacing:0.05em; text-transform:uppercase;">Disediakan oleh</p>
+      <p style="font-size:1.05rem; font-weight:600; color:var(--text); margin-top:4px; font-family:'Playfair Display',serif;">Ammar Asyraaf bin Md. Fuad</p>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW CARDS -->
+<section class="overview reveal" id="overview">
+  <div class="section-label">Gambaran Keseluruhan</div>
+  <h2 class="section-title">Kenapa kita perlu tahu pasal halangan komunikasi ni?</h2>
+  <div class="overview-grid">
+    <div class="overview-card c1">
+      <div class="overview-icon">🔗</div>
+      <h3>Bila Mesej Tak Sampai</h3>
+      <p>Kita fikir kita dah cakap dengan jelas — tapi sebenarnya ada banyak perkara yang boleh membuatkan mesej kita tak sampai dengan betul kepada orang lain.</p>
+    </div>
+    <div class="overview-card c2">
+      <div class="overview-icon">⚠️</div>
+      <h3>Lebih Dari Sekadar Salah Faham</h3>
+      <p>Kadang-kadang bukan sebab kita tak pandai cakap — tapi sebab emosi, keadaan sekeliling, atau cara kita sampaikan mesej yang jadi punca masalah.</p>
+    </div>
+    <div class="overview-card c3">
+      <div class="overview-icon">💡</div>
+      <h3>Ada Cara Nak Selesaikannya</h3>
+      <p>Bila kita dah kenal pasti punca halangan tu, barulah kita boleh ambil langkah yang betul untuk pastikan komunikasi kita jadi lebih berkesan dan bermakna.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOPIK 7A -->
+<div class="section-bg" id="topik7a">
+<section class="topic-section reveal">
+  <div class="topic-header">
+    <div class="topic-number">7A</div>
+    <div class="topic-header-text">
+      <span class="topic-tag tag-teal">Bahagian Pertama</span>
+      <h2>Bila Kita Tak Dapat Respon, Cakap Sorang-sorang & Otak Tak Boleh Proses</h2>
+      <p class="topic-intro">Ada masa kita cakap panjang lebar tapi orang senyap je. Ada masa kita rasa dah terang-terangan tapi orang masih keliru. Dan ada masa, masalahnya bukan pada cara kita cakap — tapi pada kemampuan penerima untuk menerima mesej tu.</p>
+    </div>
+  </div>
+
+  <div class="sub-grid">
+
+    <!-- Maklum Balas -->
+    <div class="sub-card">
+      <div class="sub-card-header">
+        <div class="sub-icon icon-teal">↩️</div>
+        <div class="sub-card-title">Halangan Maklum Balas</div>
+      </div>
+      <div class="sub-card-body teal-accent">
+        <p>Bayangkan kita dah terangkan sesuatu dengan panjang lebar — tapi orang tu diam je. Tak angguk, tak tanya, tak balas. Kita pun tak tahu sama ada dia faham atau tidak. Itulah yang berlaku apabila maklum balas terganggu.</p>
+        <ul>
+          <li>Pendengar senyap je — tak tunjuk pun sama ada dia faham atau keliru</li>
+          <li>Dah terima mesej tapi tak tanya bila tak faham, terus buat benda salah</li>
+          <li>Kita tak dapat nak betulkan salah faham sebab tak tahu masalahnya di mana</li>
+          <li>Respon yang lambat atau tersasar buatkan kita rasa macam cakap dengan tembok</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Komunikasi Sehala -->
+    <div class="sub-card">
+      <div class="sub-card-header">
+        <div class="sub-icon icon-amber">➡️</div>
+        <div class="sub-card-title">Komunikasi Sehala</div>
+      </div>
+      <div class="sub-card-body amber-accent">
+        <p>Pernah tak duduk dalam ceramah atau mesyuarat, tapi kita tak dapat langsung nak tanya soalan? Itulah komunikasi sehala — semua orang "mendengar" tapi tak ada ruang untuk berbual atau menjelaskan kekeliruan.</p>
+        <ul>
+          <li>Penutur cakap sepanjang masa — orang lain duduk diam je walaupun tak faham</li>
+          <li>Tiada sesi soal jawab — kekeliruan terbawa balik ke rumah tanpa diselesaikan</li>
+          <li>Biasa berlaku dalam pengumuman rasmi atau arahan sehala tanpa ruang berdialog</li>
+          <li>Pendengar rasa macam maklumat "dilontar" pada mereka tanpa penglibatan langsung</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Gangguan Saraf Penerima -->
+    <div class="sub-card">
+      <div class="sub-card-header">
+        <div class="sub-icon icon-coral">🧠</div>
+        <div class="sub-card-title">Gangguan Saraf Penerima</div>
+      </div>
+      <div class="sub-card-body coral-accent">
+        <p>Kadang-kadang masalah komunikasi bukan tentang cara kita cakap — tapi tentang keadaan fizikal atau kesihatan penerima. Bila otak atau deria seseorang tak berfungsi sepenuhnya, mesej yang kita hantar mungkin tak sampai dengan betul walaupun kita dah cakap dengan jelas.</p>
+        <ul>
+          <li>Masalah pendengaran — walaupun sebahagian kecil, boleh buat orang terlepas maklumat penting</li>
+          <li>Gangguan penglihatan menghalang pembacaan dan penerimaan isyarat bukan lisan</li>
+          <li>Otak yang penat atau dalam tekanan tak boleh proses maklumat dengan baik</li>
+          <li>Sakit kepala, demam atau keletihan teruk boleh drastik pengaruhi tumpuan seseorang</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="highlight-box highlight-teal reveal">
+    <h4>💡 Apa yang boleh kita buat?</h4>
+    <p>Bila kita sedar tentang tiga halangan ni — tiada respon, komunikasi satu arah, dan batasan fizikal penerima — kita boleh jadi komunikator yang lebih peka. Tanya soalan, bagi ruang orang lain bercakap, dan sentiasa pastikan orang di hadapan kita betul-betul dalam keadaan yang boleh menerima maklumat yang kita sampaikan.</p>
+  </div>
+</section>
+</div>
+
+<!-- TOPIK 7B -->
+<section class="topic-section reveal" id="topik7b">
+  <div class="topic-header">
+    <div class="topic-number">7B</div>
+    <div class="topic-header-text">
+      <span class="topic-tag tag-amber">Bahagian Kedua</span>
+      <h2>Bila Mesej Terpesong, Emosi Menguasai & Keadaan Sekeliling Jadi Musuh</h2>
+      <p class="topic-intro">Pernah hantar mesej tapi orang salah tafsir? Atau cuba bercakap serius tapi hati tengah bergelora? Atau cuba fokus tapi bunyi bising dari luar tak henti-henti? Inilah tiga halangan nyata yang kita hadapi setiap hari tanpa kita sedar.</p>
+    </div>
+  </div>
+
+  <div class="sub-grid">
+
+    <!-- Saluran Kedua -->
+    <div class="sub-card">
+      <div class="sub-card-header">
+        <div class="sub-icon icon-purple">📡</div>
+        <div class="sub-card-title">Penyampaian Menerusi Saluran Kedua</div>
+      </div>
+      <div class="sub-card-body purple-accent">
+        <p>Pernah tak kita sampaikan mesej melalui kawan, WhatsApp atau orang tengah — dan bila sampai ke penerima sebenar, maklumatnya dah lain? Itulah risiko komunikasi melalui saluran kedua. Setiap kali mesej "berpindah tangan", ada kemungkinan ia berubah.</p>
+        <ul>
+          <li>Kawan sampaikan semula tapi tambah atau kurangkan maklumat tanpa sedar</li>
+          <li>Mesej teks atau e-mel mudah disalah tafsir sebab nada suara tak kedengaran</li>
+          <li>Emoji atau perkataan yang sama boleh bermaksud lain kepada orang yang berbeza</li>
+          <li>Gangguan teknikal — mesej lambat sampai atau terpotong menyebabkan maklumat tak lengkap</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Gangguan Emosi -->
+    <div class="sub-card">
+      <div class="sub-card-header">
+        <div class="sub-icon icon-blue">💭</div>
+        <div class="sub-card-title">Gangguan Emosi</div>
+      </div>
+      <div class="sub-card-body blue-accent">
+        <p>Kita semua pernah rasa — bila sedang marah, sedih atau cemas, susah betul nak berfikir dengan tenang dan cakap dengan baik. Emosi yang kuat boleh "merampas" kawalan kita dan buat komunikasi jadi huru-hara.</p>
+        <ul>
+          <li>Bila marah, kita cenderung cakap benda yang kita mungkin akan kesal kemudian hari</li>
+          <li>Bila risau atau tertekan, otak kita tak boleh fokus pada apa yang sedang diperkatakan</li>
+          <li>Penutur yang terlalu teruja boleh bercakap terlalu laju dan orang tak sempat nak ikut</li>
+          <li>Prasangka terhadap seseorang boleh buatkan kita tafsir kata-kata mereka secara negatif walaupun niat mereka baik</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Gangguan Luaran -->
+    <div class="sub-card">
+      <div class="sub-card-header">
+        <div class="sub-icon icon-green">🌐</div>
+        <div class="sub-card-title">Gangguan Luaran</div>
+      </div>
+      <div class="sub-card-body green-accent">
+        <p>Walaupun kita dah bersedia cakap dengan baik dan pendengar pun bersedia nak dengar — tapi kalau persekitaran tak mengizinkan, komunikasi tetap terganggu. Faktor luar ni banyak yang kita tak boleh kawal sepenuhnya, tapi boleh kita minimumkan.</p>
+        <ul>
+          <li>Bunyi kenderaan, pembinaan atau orang bising di sekeliling boleh tenggelamkan suara kita</li>
+          <li>Tempat yang terlalu panas, sejuk atau berbau tak sedap buat orang tak selesa dan tak fokus</li>
+          <li>Pencahayaan yang gelap atau silau menyukarkan pembacaan dan kontak mata</li>
+          <li>Internet yang terputus atau mikrofon yang rosak boleh rosakkan sesi perbincangan penting</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="highlight-box highlight-amber reveal">
+    <h4>⚡ Cara Praktis Nak Atasi Halangan Ni</h4>
+    <p>Untuk mesej penting, cakap terus — jangan bergantung pada orang tengah atau mesej teks. Kalau rasa emosi sedang tak stabil, ambil nafas dulu sebelum bercakap — ia bukan tanda lemah, tapi tanda bijak. Dan bila nak berbincang sesuatu yang serius, pilih tempat yang tenang, pastikan teknologi berfungsi, dan matikan gangguan luar yang boleh dipinggirkan.</p>
+  </div>
+</section>
+
+<!-- JADUAL PERBANDINGAN -->
+<div class="section-bg" id="perbandingan">
+<section class="topic-section reveal">
+  <div class="section-label">Analisis Perbandingan</div>
+  <h2 class="section-title">Perbandingan Semua Halangan Komunikasi</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Jenis Halangan</th>
+          <th>Punca Utama</th>
+          <th>Kesan</th>
+          <th>Cara Mengatasi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Maklum Balas</td>
+          <td>Tiada respon dari penerima</td>
+          <td>Penutur tidak tahu mesej diterima</td>
+          <td>Galakkan soal jawab, minta pengesahan</td>
+        </tr>
+        <tr>
+          <td>Komunikasi Sehala</td>
+          <td>Penutur dominan, tiada interaksi</td>
+          <td>Salah faham tidak dapat diselesaikan</td>
+          <td>Buka ruang dialog dua hala</td>
+        </tr>
+        <tr>
+          <td>Gangguan Saraf</td>
+          <td>Masalah fizikal/neurologi penerima</td>
+          <td>Mesej tidak dapat diproses dengan betul</td>
+          <td>Gunakan pelbagai mod komunikasi</td>
+        </tr>
+        <tr>
+          <td>Saluran Kedua</td>
+          <td>Mesej melalui perantara/media</td>
+          <td>Maklumat terpesong atau hilang</td>
+          <td>Gunakan komunikasi langsung bila mampu</td>
+        </tr>
+        <tr>
+          <td>Gangguan Emosi</td>
+          <td>Tekanan perasaan penutur/penerima</td>
+          <td>Tafsiran tidak objektif dan tidak tepat</td>
+          <td>Kawal emosi, jeda sebelum bercakap</td>
+        </tr>
+        <tr>
+          <td>Gangguan Luaran</td>
+          <td>Persekitaran bising atau tidak sesuai</td>
+          <td>Tumpuan terganggu, mesej terputus</td>
+          <td>Pilih persekitaran tenang, alat berkualiti</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</div>
+
+<!-- RUMUSAN -->
+<section class="rumusan reveal" id="rumusan">
+  <div class="section-label">Rumusan & Cadangan</div>
+  <h2 class="section-title">Apa yang Kita Belajar Hari Ini?</h2>
+  <div class="rumusan-grid">
+    <div class="rumusan-card">
+      <h3 style="color: var(--teal-light);">🔵 Rumusan Utama</h3>
+      <p>Halangan komunikasi wujud dalam pelbagai bentuk — ada yang datang dari dalam diri kita sendiri, ada yang datang dari orang lain, dan ada yang datang dari persekitaran. Semua ini boleh berlaku pada sesiapa sahaja, pada bila-bila masa.</p>
+      <ul>
+        <li><span class="dot dot-teal"></span>Bila tiada maklum balas, kita bercakap dalam kegelapan — tak tahu sama ada mesej sampai atau tidak</li>
+        <li><span class="dot dot-teal"></span>Komunikasi sehala menghalang dialog bermakna dan menyekat pemahaman sebenar</li>
+        <li><span class="dot dot-teal"></span>Gangguan saraf, emosi dan luaran semuanya boleh jadi dinding yang menghalang mesej kita</li>
+      </ul>
+    </div>
+    <div class="rumusan-card">
+      <h3 style="color: var(--amber);">🟡 Langkah Ke Hadapan</h3>
+      <p>Kita tak perlu jadi pakar untuk jadi komunikator yang baik. Cukup dengan sedar, peka, dan sentiasa berusaha untuk memahami orang lain sebaik kita mahu difahami.</p>
+      <ul>
+        <li><span class="dot dot-amber"></span>Bagi ruang orang lain bercakap — dengar bukan sekadar menunggu giliran kita</li>
+        <li><span class="dot dot-amber"></span>Pilih masa dan tempat yang sesuai untuk perbualan yang penting</li>
+        <li><span class="dot dot-amber"></span>Kawal emosi dulu sebelum bercakap — mesej yang disampaikan dengan tenang lebih mudah diterima</li>
+        <li><span class="dot dot-amber"></span>Kalau boleh, cakap terus — jangan biar mesej penting tersesat melalui orang tengah</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">Halangan Komunikasi dalam Keterampilan Bahasa</div>
+  <p style="margin-bottom:6px;">Topik 7 · Keterampilan Berbahasa · Tugasan 3</p>
+  <p>Disediakan oleh <strong style="color:var(--text);">Ammar Asyraaf bin Md. Fuad</strong></p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+
+</body>
+</html>
